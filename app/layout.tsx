@@ -1,35 +1,48 @@
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import NavBar from "@/components/navigationn/nav-bar";
-import Footer from "@/components/common/footer";
+import { Providers } from "@/components/providers";
+import { profile } from "@/lib/data";
 
-const poppins = Poppins({
-  weight: "400",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+
+const description = `${profile.name}: ${profile.role} based in ${profile.location}. ${profile.headline}`;
+
+// Vercel provides the production domain at build time; fall back to localhost for local builds.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
 
 export const metadata: Metadata = {
-  title: "Anwar  Gashaw",
-  description: "Showcasing projects, skills, and expertise in web development.",
+  metadataBase: new URL(siteUrl),
+  title: { default: `${profile.name} · ${profile.role}`, template: `%s · ${profile.name}` },
+  description,
+  keywords: [
+    "Anwar Gashaw", "AI engineer", "machine learning", "computer vision",
+    "full-stack developer", "Next.js", "Addis Ababa", "Ethiopia",
+  ],
+  authors: [{ name: profile.fullName }],
+  openGraph: {
+    type: "website",
+    title: `${profile.name} · ${profile.role}`,
+    description,
+    images: ["/anwar-profile.jpg"],
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#07090c" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${poppins.className} bg-gray-950 flex mt-6 justify-center min-h-screen`}
-        suppressHydrationWarning
-      >
-        <div className="w-full max-w-screen-xl px-4">
-          <NavBar />
-          {children}
-          <Footer />
-        </div>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
