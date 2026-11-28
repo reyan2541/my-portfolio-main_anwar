@@ -8,6 +8,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { id: "about", label: "About" },
+  { id: "services", label: "Services" },
   { id: "experience", label: "Experience" },
   { id: "certificates", label: "Credentials" },
   { id: "work", label: "Work" },

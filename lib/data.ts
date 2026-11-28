@@ -2,7 +2,17 @@ import type { StaticImageData } from "next/image";
 import type { IconType } from "react-icons";
 import { FaHtml5, FaReact, FaNodeJs, FaPython, FaJava, FaDocker, FaGitAlt, FaLinux, FaFigma } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io";
-import { TbBrandNextjs, TbBrandTypescript, TbBrandReactNative, TbApi } from "react-icons/tb";
+import {
+  TbBrandNextjs,
+  TbBrandTypescript,
+  TbBrandReactNative,
+  TbApi,
+  TbTerminal2,
+  TbUserShield,
+  TbNetwork,
+  TbBug,
+  TbFileText,
+} from "react-icons/tb";
 import { RiTailwindCssFill } from "react-icons/ri";
 import {
   SiNestjs,
@@ -508,7 +518,7 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
     ],
   },
   {
-    title: "Data & DevOps",
+    title: "Databases",
     skills: [
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "MySQL", icon: SiMysql },
@@ -516,10 +526,63 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: "SQLite", icon: SiSqlite },
       { name: "Prisma", icon: SiPrisma },
       { name: "Supabase", icon: SiSupabase },
-      { name: "Docker", icon: FaDocker },
-      { name: "CI/CD", icon: SiGithubactions },
-      { name: "Git", icon: FaGitAlt },
+    ],
+  },
+  {
+    title: "Systems & support",
+    skills: [
       { name: "Linux", icon: FaLinux },
+      { name: "Bash scripting", icon: TbTerminal2 },
+      { name: "Docker & Compose", icon: FaDocker },
+      { name: "CI/CD", icon: SiGithubactions },
+      { name: "Git & GitHub", icon: FaGitAlt },
+      { name: "Users, roles & permissions", icon: TbUserShield },
+      { name: "Networking & security", icon: TbNetwork },
+      { name: "Debugging & troubleshooting", icon: TbBug },
+      { name: "Technical documentation", icon: TbFileText },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Services (what I do)                                                */
+/* ------------------------------------------------------------------ */
+
+export const services = [
+  {
+    id: "software",
+    title: "Software development",
+    summary:
+      "Web, mobile and backend systems built end to end, from database design to the interface people use.",
+    points: [
+      "React, Next.js and React Native frontends in TypeScript",
+      "REST APIs with Node.js, Express, NestJS and Flask",
+      "SQL and NoSQL data models: PostgreSQL, MySQL, MongoDB",
+      "Git workflows, testing and debugging, documented handover",
+    ],
+  },
+  {
+    id: "support",
+    title: "Application support & administration",
+    summary:
+      "Keeping production systems and admin portals healthy for the people who depend on them every day.",
+    points: [
+      "Admin portals and dashboards: user accounts, roles and permissions",
+      "Monitoring, troubleshooting and resolving system issues",
+      "Enterprise systems at the Ministry of Innovation and Technology",
+      "Linux, Docker and CI/CD; networking and cybersecurity training (INSA)",
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI & data",
+    summary:
+      "Applied machine learning that ships: models trained, evaluated and put behind a usable product.",
+    points: [
+      "Computer vision: detection and classification (PyTorch, TensorFlow)",
+      "NLP and LLM apps with transformers and RAG",
+      "Explainable decision support with scikit-learn and SHAP",
+      "Published research on fairness and reliability",
     ],
   },
 ];

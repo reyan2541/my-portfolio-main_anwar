@@ -4,6 +4,7 @@ import { Nav } from "@/components/nav";
 import { Hero } from "@/components/hero";
 import { Stats } from "@/components/stats";
 import { About } from "@/components/about";
+import { Services } from "@/components/services";
 import { Experience } from "@/components/experience";
 import { Work } from "@/components/work";
 import { Research } from "@/components/research";
@@ -26,6 +27,7 @@ export default function Home() {
         <Hero hasCv={hasCv} />
         <Stats />
         <About />
+        <Services />
         <Experience />
         <Certificates items={loadCertificates()} />
         <Work />
